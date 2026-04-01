@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submissions</title>
+</head>
+<body>
+
+<h2>All Submissions</h2>
+<ul id="list"></ul>
+
+<script>
+let submissions = JSON.parse(localStorage.getItem("contacts")) || [];
+let list = document.getElementById("list");
+
+if (submissions.length === 0) {
+    list.innerHTML = "<li>No submissions yet</li>";
+} else {
+    submissions.forEach(s => {
+        list.innerHTML += `<li>${s.name} - ${s.email} - ${s.message}</li>`;
+    });
+}
+</script>
+
+</body>
+</html>
